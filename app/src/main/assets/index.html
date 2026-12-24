@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, minimum-scale=1.0, user-scalable=no, viewport-fit=cover" />
   <meta name="screen-orientation" content="landscape" />
   <meta name="theme-color" content="#07090d" />
-  <title>Car Dashboard — SmartTube & Navigasi</title>
+  <title>Car Dashboard — YouTube Morphe &amp; Navigasi</title>
   <style>
     :root {
       --s: 1;
@@ -252,13 +252,13 @@
     .speed-status.moving { color: var(--green); }
     .speed-status.sim { color: var(--orange); }
 
-    .st-toggle-row { display: flex; align-items: center; justify-content: center; gap: calc(12px * var(--s)); }
-    .st-mode-btn { width: calc(36px * var(--s)); height: calc(36px * var(--s)); border-radius: 50%; border: 1px solid rgba(255, 255, 255, 0.05); background: var(--pill); color: #c8d1df; display: flex; align-items: center; justify-content: center; cursor: pointer; }
-    .st-mode-btn svg { width: calc(15px * var(--s)); height: calc(15px * var(--s)); }
-    .st-mode-btn.square { border-radius: calc(9px * var(--s)); width: calc(48px * var(--s)); height: calc(32px * var(--s)); }
-    .st-mode-btn.active { background: var(--orange); color: #111317; border-color: transparent; box-shadow: 0 4px 14px var(--orange-glow); }
-    .st-title { font-size: calc(15.5px * var(--s)); font-weight: 700; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-    .st-sub { font-size: calc(11.5px * var(--s)); color: var(--muted); margin-top: calc(1px * var(--s)); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .yt-toggle-row { display: flex; align-items: center; justify-content: center; gap: calc(12px * var(--s)); }
+    .yt-mode-btn { width: calc(36px * var(--s)); height: calc(36px * var(--s)); border-radius: 50%; border: 1px solid rgba(255, 255, 255, 0.05); background: var(--pill); color: #c8d1df; display: flex; align-items: center; justify-content: center; cursor: pointer; }
+    .yt-mode-btn svg { width: calc(15px * var(--s)); height: calc(15px * var(--s)); }
+    .yt-mode-btn.square { border-radius: calc(9px * var(--s)); width: calc(48px * var(--s)); height: calc(32px * var(--s)); }
+    .yt-mode-btn.active { background: var(--orange); color: #111317; border-color: transparent; box-shadow: 0 4px 14px var(--orange-glow); }
+    .yt-title { font-size: calc(15.5px * var(--s)); font-weight: 700; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .yt-sub { font-size: calc(11.5px * var(--s)); color: var(--muted); margin-top: calc(1px * var(--s)); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 
     .btn-search-pill {
       width: 100%;
@@ -298,14 +298,12 @@
     .video-toolbar-right { display: flex; flex-direction: column; gap: calc(7px * var(--s)); align-items: center; flex-shrink: 0; }
 
     .video-stage { flex: 1; min-height: 0; background: #000; border: 1px solid rgba(255, 255, 255, 0.06); border-radius: calc(16px * var(--s)); overflow: hidden; display: flex; flex-direction: column; position: relative; }
-    .st-hub-content { flex: 1; padding: calc(14px * var(--s)); display: flex; flex-direction: column; justify-content: center; align-items: center; text-align: center; gap: calc(10px * var(--s)); background: radial-gradient(circle at 50% 25%, #1a120d 0%, #050608 72%); overflow-y: auto; }
-    .st-hub-badge { display: inline-flex; align-items: center; gap: calc(6px * var(--s)); padding: calc(5px * var(--s)) calc(12px * var(--s)); border-radius: 999px; background: rgba(255, 140, 58, 0.14); border: 1px solid rgba(255, 140, 58, 0.3); color: var(--orange); font-size: calc(11px * var(--s)); font-weight: 700; letter-spacing: 0.05em; }
-    .st-hub-title { font-size: calc(20px * var(--s)); font-weight: 800; }
-    .st-hub-sub { max-width: calc(420px * var(--s)); font-size: calc(12px * var(--s)); line-height: 1.45; color: #a4aebc; }
-    .st-hub-actions { display: flex; flex-wrap: wrap; justify-content: center; gap: calc(8px * var(--s)); }
-    .st-history-row { display: flex; flex-wrap: wrap; justify-content: center; gap: calc(6px * var(--s)); }
-    .video-embed-frame { width: 100%; height: 100%; border: none; display: none; background: #000; }
-    .video-embed-frame.open { display: block; }
+    .yt-hub-content { flex: 1; padding: calc(14px * var(--s)); display: flex; flex-direction: column; justify-content: center; align-items: center; text-align: center; gap: calc(10px * var(--s)); background: radial-gradient(circle at 50% 25%, #1a120d 0%, #050608 72%); overflow-y: auto; }
+    .yt-hub-badge { display: inline-flex; align-items: center; gap: calc(6px * var(--s)); padding: calc(5px * var(--s)) calc(12px * var(--s)); border-radius: 999px; background: rgba(255, 140, 58, 0.14); border: 1px solid rgba(255, 140, 58, 0.3); color: var(--orange); font-size: calc(11px * var(--s)); font-weight: 700; letter-spacing: 0.05em; }
+    .yt-hub-title { font-size: calc(20px * var(--s)); font-weight: 800; }
+    .yt-hub-sub { max-width: calc(430px * var(--s)); font-size: calc(12px * var(--s)); line-height: 1.45; color: #a4aebc; }
+    .yt-hub-actions { display: flex; flex-wrap: wrap; justify-content: center; gap: calc(8px * var(--s)); }
+    .yt-history-row { display: flex; flex-wrap: wrap; justify-content: center; gap: calc(6px * var(--s)); }
 
     /* TAB 3: LYRICS */
     .lyrics-card { height: 100%; background: linear-gradient(180deg, #0b0e14 0%, #090c11 100%); padding: calc(16px * var(--s)); }
@@ -542,22 +540,22 @@
                   <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 3V13.55C11.41 13.21 10.73 13 10 13C7.79 13 6 14.79 6 17C6 19.21 7.79 21 10 21C12.21 21 14 19.21 14 17V7H18V3H12Z"/></svg>
                 </div>
                 <div class="media-info">
-                  <div class="media-title" id="mediaTitle">SmartTube</div>
+                  <div class="media-title" id="mediaTitle">YouTube Morphe</div>
                   <div class="media-subtitle" id="mediaSubtitle">Played last · tap play</div>
                 </div>
               </div>
               <div class="media-controls">
                 <div class="media-apps">
-                  <button class="btn-app-badge" id="btnSmartTubeBadge" type="button" title="Buka SmartTube">
+                  <button class="btn-app-badge" id="btnMorpheBadge" type="button" title="Buka YouTube Morphe">
                     <svg viewBox="0 0 28 20" fill="none"><rect width="28" height="20" rx="5.5" fill="#e52d27"/><path d="M11.5 6L18.5 10L11.5 14V6Z" fill="#fff"/></svg>
                   </button>
-                  <button class="btn-app-badge" id="btnMoreApps" type="button" title="Apps & APK">+2</button>
+                  <button class="btn-app-badge" id="btnMoreApps" type="button" title="Apps &amp; Tetapan">+2</button>
                 </div>
                 <div class="transport-group">
                   <button class="btn-transport" id="btnPrev" type="button" title="Sebelumnya">
                     <svg viewBox="0 0 24 24" fill="currentColor"><path d="M6 6H8V18H6V6ZM9.5 12L18 18V6L9.5 12Z"/></svg>
                   </button>
-                  <button class="btn-play-main" id="btnPlay" type="button" title="Main / Buka SmartTube">
+                  <button class="btn-play-main" id="btnPlay" type="button" title="Main / Buka YouTube Morphe">
                     <svg viewBox="0 0 24 24" fill="currentColor" style="margin-left:2px;"><path d="M8 5.5V18.5L18.5 12L8 5.5Z"/></svg>
                   </button>
                   <button class="btn-transport" id="btnNext" type="button" title="Seterusnya">
@@ -588,20 +586,20 @@
               <div class="label-row">
                 <div class="label-left">
                   <svg viewBox="0 0 20 14" fill="none"><rect width="20" height="14" rx="3" fill="#8e99aa"/><path d="M8 3.8L13.5 7L8 10.2V3.8Z" fill="#12161e"/></svg>
-                  <span>SMARTTUBE</span>
+                  <span>YOUTUBE MORPHE</span>
                 </div>
               </div>
-              <div class="st-toggle-row">
-                <button class="st-mode-btn square" id="stOpenAppBtn" type="button" title="Buka SmartTube">
+              <div class="yt-toggle-row">
+                <button class="yt-mode-btn square" id="morpheOpenAppBtn" type="button" title="Buka YouTube Morphe">
                   <svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5V19L19 12L8 5Z"/></svg>
                 </button>
-                <button class="st-mode-btn active" id="stQuickTabBtn" type="button" title="Buka Tab Video">
+                <button class="yt-mode-btn active" id="morpheQuickTabBtn" type="button" title="Buka Tab Video">
                   <svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5V19L19 12L8 5Z"/></svg>
                 </button>
               </div>
               <div style="min-width:0;">
-                <div class="st-title" id="stLastQuery">No video yet</div>
-                <div class="st-sub" id="stHint">Tap Search and say a title</div>
+                <div class="yt-title" id="stLastQuery">No video yet</div>
+                <div class="yt-sub" id="stHint">Tap Search and say a title</div>
               </div>
               <button class="btn-search-pill" id="btnSearchMain" type="button">
                 <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 14C13.66 14 15 12.66 15 11V5C15 3.34 13.66 2 12 2C10.34 2 9 3.34 9 5V11C9 12.66 10.34 14 12 14ZM17.3 11C17.3 14 14.76 16.1 12 16.1C9.24 16.1 6.7 14 6.7 11H5C5 14.41 7.72 17.23 11 17.72V21H13V17.72C16.28 17.23 19 14.41 19 11H17.3Z"/></svg>
@@ -611,7 +609,7 @@
           </div>
         </section>
 
-        <!-- TAB 2: VIDEO -->
+        <!-- TAB 2: VIDEO (YOUTUBE MORPHE + IN-APP PLAYER) -->
         <section class="tab-view" id="view-video">
           <article class="card video-card">
             <div class="video-toolbar-wrap">
@@ -620,37 +618,40 @@
                   <button class="v-tool-btn" id="vidBackBtn" type="button" title="Kembali">
                     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5M12 19L5 12L12 5"/></svg>
                   </button>
-                  <button class="v-tool-btn active-outline" id="vidHubBtn" type="button" title="SmartTube Hub">
+                  <button class="v-tool-btn active-outline" id="vidHubBtn" type="button" title="YouTube Morphe Hub">
                     <svg viewBox="0 0 24 24" fill="currentColor"><rect x="3" y="5" width="18" height="14" rx="3.5"/><path d="M10 9.2L15 12L10 14.8V9.2Z" fill="#2f2318"/></svg>
                   </button>
-                  <button class="v-tool-btn" id="vidLaunchStBtn" type="button" title="Lancar APK SmartTube">
+                  <button class="v-tool-btn" id="vidLaunchMorpheBtn" type="button" title="Lancar APK YouTube Morphe">
                     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="5" width="18" height="13" rx="2.5"/><path d="M10 9L14.5 11.5L10 14V9Z" fill="currentColor" stroke="none"/><path d="M8 21H16"/></svg>
                   </button>
-                  <button class="v-tool-btn" id="vidWebBtn" type="button" title="Muat Turun SmartTube">
+                  <button class="v-tool-btn" id="vidWebBtn" type="button" title="Tonton YouTube Web Dalam App">
                     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M3 12H21M12 3C14.5 6 14.5 18 12 21M12 3C9.5 6 9.5 18 12 21"/></svg>
                   </button>
                   <button class="v-tool-btn" id="vidHomeBtn" type="button" title="Home">
                     <svg viewBox="0 0 24 24" fill="currentColor"><rect x="3" y="3" width="8" height="10" rx="2"/><rect x="13" y="3" width="8" height="6" rx="2"/><rect x="13" y="11" width="8" height="10" rx="2"/><rect x="3" y="15" width="8" height="6" rx="2"/></svg>
                   </button>
-                  <button class="v-tool-btn active-solid" id="vidMicBtn" type="button" title="Carian Suara SmartTube">
+                  <button class="v-tool-btn active-solid" id="vidMicBtn" type="button" title="Carian Suara YouTube Morphe">
                     <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 14C13.66 14 15 12.66 15 11V5C15 3.34 13.66 2 12 2C10.34 2 9 3.34 9 5V11C9 12.66 10.34 14 12 14ZM17.3 11C17.3 14 14.76 16.1 12 16.1C9.24 16.1 6.7 14 6.7 11H5C5 14.41 7.72 17.23 11 17.72V21H13V17.72C16.28 17.23 19 14.41 19 11H17.3Z"/></svg>
                   </button>
-                  <button class="v-tool-btn" id="vidPlayLastBtn" type="button" title="Main Carian Terakhir">
+                  <button class="v-tool-btn" id="vidPlayLastBtn" type="button" title="Main Carian Terakhir di Morphe">
                     <svg viewBox="0 0 24 24" fill="currentColor" style="margin-left:2px;"><path d="M7 5V19L19 12L7 5Z"/></svg>
                   </button>
                 </div>
                 <div class="video-chip-row">
-                  <button class="v-chip" data-stchip="Ceramah" type="button">
+                  <button class="v-chip" data-ytchip="Ceramah" type="button">
                     <svg viewBox="0 0 24 24" fill="none" stroke="#ff9f5a" stroke-width="2.4"><circle cx="11" cy="11" r="7"/><path d="M20 20L16.5 16.5"/></svg>
                     Ceramah
                   </button>
-                  <button class="v-chip" data-stchip="Nasyid" type="button">
+                  <button class="v-chip" data-ytchip="Nasyid" type="button">
                     <svg viewBox="0 0 24 24" fill="none" stroke="#ff9f5a" stroke-width="2.4"><circle cx="11" cy="11" r="7"/><path d="M20 20L16.5 16.5"/></svg>
                     Nasyid
                   </button>
-                  <button class="v-chip" data-stchip="Berita" type="button">
+                  <button class="v-chip" data-ytchip="Berita" type="button">
                     <svg viewBox="0 0 24 24" fill="none" stroke="#ff9f5a" stroke-width="2.4"><circle cx="11" cy="11" r="7"/><path d="M20 20L16.5 16.5"/></svg>
                     Berita
+                  </button>
+                  <button class="v-chip" id="vidClosePlayerBtn" type="button" style="display:none;border-color:rgba(255,140,58,0.45);color:#ff9f5a;">
+                    &times; Tutup Pemain
                   </button>
                 </div>
               </div>
@@ -658,28 +659,29 @@
                 <button class="icon-circle-btn orange-ring" id="vidQueueBtn" type="button" title="Tetapan">
                   <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7H11M4 12H11M4 17H9"/><rect x="14" y="6" width="6" height="12" rx="1.5" fill="currentColor" stroke="none"/></svg>
                 </button>
-                <button class="v-tool-btn" id="vidExternalArrowBtn" type="button" title="Buka SmartTube">
+                <button class="v-tool-btn" id="vidExternalArrowBtn" type="button" title="Buka YouTube Morphe">
                   <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12H19M13 6L19 12L13 18"/></svg>
                 </button>
               </div>
             </div>
 
-            <div class="video-stage">
-              <div class="st-hub-content" id="stHubContent">
-                <div class="st-hub-badge">
+            <div class="video-stage" id="videoStage">
+              <div class="yt-hub-content" id="stHubContent">
+                <div class="yt-hub-badge">
                   <svg width="14" height="10" viewBox="0 0 20 14" fill="none"><rect width="20" height="14" rx="3" fill="#ff8c3a"/><path d="M8 3.5L13.5 7L8 10.5V3.5Z" fill="#0e1116"/></svg>
-                  <span>SMARTTUBE READY</span>
+                  <span>YOUTUBE MORPHE READY</span>
                 </div>
-                <div class="st-hub-title" id="vidHubTitle">SmartTube Menggantikan YouTube</div>
-                <div class="st-hub-sub">Log masuk akaun dibuat terus di dalam <strong>SmartTube</strong>. Pilih cip carian di atas, tekan mikrofon, atau lancarkan aplikasi terus.</div>
-                <div class="st-hub-actions">
-                  <button class="btn-small btn-primary" id="vidHubOpenBtn" type="button">Buka SmartTube</button>
+                <div class="yt-hub-title" id="vidHubTitle">YouTube Morphe &amp; In-App Video</div>
+                <div class="yt-hub-sub">Buka <strong>YouTube Morphe</strong> (<code>app.morphe.android.youtube</code>) terus, guna mod terapung/split, atau tekan <strong>Tonton Dalam App</strong> untuk main video web di sebelah Kokpit map.</div>
+                <div class="yt-hub-actions">
+                  <button class="btn-small btn-primary" id="vidDirectMorpheBtn" type="button">Buka Morphe</button>
+                  <button class="btn-small btn-secondary" id="vidFloatMorpheBtn" type="button">Morphe Terapung</button>
+                  <button class="btn-small btn-secondary" id="vidSplitMorpheBtn" type="button">Morphe Split</button>
+                  <button class="btn-small btn-secondary" id="vidInAppPlayBtn" type="button">Tonton Dalam App</button>
                   <button class="btn-small btn-secondary" id="vidHubSearchBtn" type="button">Cari Video</button>
-                  <a class="btn-small btn-secondary" href="https://smarttubeapp.github.io/" target="_blank" rel="noopener">Muat Turun APK</a>
                 </div>
-                <div class="st-history-row" id="vidHistoryRow"></div>
+                <div class="yt-history-row" id="vidHistoryRow"></div>
               </div>
-              <iframe class="video-embed-frame" id="videoEmbedFrame" title="Video Web Player" allow="autoplay; encrypted-media; picture-in-picture" allowfullscreen></iframe>
             </div>
           </article>
         </section>
@@ -708,7 +710,7 @@
                   </svg>
                   <span>Radio</span>
                 </button>
-                <button class="picker-tile" id="pickYtMusicBtn" type="button">
+                <button class="picker-tile" id="pickYtMusicBtn" type="button" title="Buka YT Music (anddea.youtube.music)">
                   <svg viewBox="0 0 48 48" fill="none">
                     <circle cx="24" cy="24" r="19" fill="#3b82f6"/>
                     <circle cx="24" cy="24" r="13" fill="none" stroke="#dbeafe" stroke-width="2.5"/>
@@ -882,7 +884,7 @@
           <span>Nearby</span>
         </button>
       </div>
-      <button class="side-car" id="sideCarBtn" type="button" title="Apps, APK & Tetapan">
+      <button class="side-car" id="sideCarBtn" type="button" title="Apps &amp; Tetapan">
         <svg viewBox="0 0 24 24" fill="currentColor"><path d="M18.92 6.01C18.72 5.42 18.16 5 17.5 5H6.5C5.84 5 5.29 5.42 5.08 6.01L3 12V20C3 20.55 3.45 21 4 21H5C5.55 21 6 20.55 6 20V19H18V20C18 20.55 18.45 21 19 21H20C20.55 21 21 20.55 21 20V12L18.92 6.01ZM6.85 7H17.14L18.22 10.11H5.77L6.85 7ZM19 17H5V12H19V17ZM7.5 13.2C6.67 13.2 6 13.87 6 14.7C6 15.53 6.67 16.2 7.5 16.2C8.33 16.2 9 15.53 9 14.7C9 13.87 8.33 13.2 7.5 13.2ZM16.5 13.2C15.67 13.2 15 13.87 15 14.7C15 15.53 15.67 16.2 16.5 16.2C17.33 16.2 18 15.53 18 14.7C18 13.87 17.33 13.2 16.5 13.2Z"/></svg>
       </button>
     </aside>
@@ -892,7 +894,7 @@
   <div class="modal-backdrop" id="searchModal">
     <div class="modal">
       <div class="modal-header">
-        <div class="modal-title" id="searchModalTitle">Carian SmartTube</div>
+        <div class="modal-title" id="searchModalTitle">Carian YouTube Morphe</div>
         <button class="modal-close" data-close="searchModal" type="button">&times;</button>
       </div>
       <div style="display:flex;gap:calc(8px * var(--s));">
@@ -903,7 +905,8 @@
       <div class="chip-row" id="searchModalChips"></div>
       <div class="btn-group" style="justify-content:flex-end;">
         <button class="btn-small btn-secondary" data-close="searchModal" type="button">Batal</button>
-        <button class="btn-small btn-primary" id="submitSearchBtn" type="button">Buka</button>
+        <button class="btn-small btn-secondary" id="submitInAppBtn" type="button">Dalam App</button>
+        <button class="btn-small btn-primary" id="submitSearchBtn" type="button">Buka di Morphe</button>
       </div>
     </div>
   </div>
@@ -912,7 +915,7 @@
   <div class="modal-backdrop" id="settingsModal">
     <div class="modal">
       <div class="modal-header">
-        <div class="modal-title">Apps, Skrin IHU & Tetapan</div>
+        <div class="modal-title">Apps, Skrin IHU &amp; Tetapan</div>
         <button class="modal-close" data-close="settingsModal" type="button">&times;</button>
       </div>
       <div>
@@ -920,12 +923,20 @@
         <div style="display:flex;flex-direction:column;gap:calc(7px * var(--s));">
           <div class="app-row">
             <div class="app-row-info">
-              <div class="app-row-name">SmartTube <span style="font-size:calc(10.5px * var(--s));color:var(--orange);">(ganti YouTube)</span></div>
-              <div class="app-row-sub" id="stPkgDisplay">org.smarttube.stable</div>
+              <div class="app-row-name">YouTube Morphe <span style="font-size:calc(10.5px * var(--s));color:var(--orange);">(Video)</span></div>
+              <div class="app-row-sub" id="morphePkgDisplay">app.morphe.android.youtube</div>
             </div>
             <div class="btn-group">
-              <button class="btn-small btn-primary" id="modalOpenStBtn" type="button">Buka</button>
-              <a class="btn-small btn-secondary" href="https://smarttubeapp.github.io/" target="_blank" rel="noopener">Muat Turun APK</a>
+              <button class="btn-small btn-primary" id="modalOpenMorpheBtn" type="button">Buka</button>
+            </div>
+          </div>
+          <div class="app-row">
+            <div class="app-row-info">
+              <div class="app-row-name">YT Music <span style="font-size:calc(10.5px * var(--s));color:var(--orange);">(Muzik)</span></div>
+              <div class="app-row-sub" id="ytmPkgDisplay">anddea.youtube.music</div>
+            </div>
+            <div class="btn-group">
+              <button class="btn-small btn-primary" id="modalOpenYtmBtn" type="button">Buka</button>
             </div>
           </div>
           <div class="app-row">
@@ -940,12 +951,11 @@
           </div>
           <div class="app-row">
             <div class="app-row-info">
-              <div class="app-row-name">YT Music & Setel</div>
-              <div class="app-row-sub">Ubah package name di bawah jika berbeza</div>
+              <div class="app-row-name">Setel</div>
+              <div class="app-row-sub">com.setel.mobile</div>
             </div>
             <div class="btn-group">
-              <button class="btn-small btn-secondary" id="modalOpenYtmBtn" type="button">YT Music</button>
-              <button class="btn-small btn-secondary" id="modalOpenSetelBtn" type="button">Setel</button>
+              <button class="btn-small btn-secondary" id="modalOpenSetelBtn" type="button">Buka</button>
             </div>
           </div>
         </div>
@@ -970,13 +980,13 @@
       </div>
 
       <div class="field-grid" style="grid-template-columns:1fr 1fr 1fr;">
-        <div class="field"><label for="stPkgInput">Package SmartTube</label><input type="text" id="stPkgInput" /></div>
+        <div class="field"><label for="morphePkgInput">Package YouTube Morphe</label><input type="text" id="morphePkgInput" /></div>
         <div class="field"><label for="ytmPkgInput">Package YT Music</label><input type="text" id="ytmPkgInput" /></div>
         <div class="field"><label for="setelPkgInput">Package Setel</label><input type="text" id="setelPkgInput" /></div>
       </div>
 
       <div>
-        <div class="section-label">Lokasi & Waktu Solat</div>
+        <div class="section-label">Lokasi &amp; Waktu Solat</div>
         <div class="field" style="margin-bottom:calc(6px * var(--s));">
           <label for="locInput">Nama Lokasi</label>
           <input type="text" id="locInput" />
@@ -1008,24 +1018,25 @@
 
   <script>
     const CONFIG = {
-      smartTubeUrl: "https://smarttubeapp.github.io/",
+      morpheUrl: "",
+      ytMusicUrl: "",
       navigasiPkg: "com.techsamana.navigasi",
       navigasiUrl: "https://play.google.com/store/apps/details?id=com.techsamana.navigasi&hl=en",
-      ytMusicUrl: "https://play.google.com/store/apps/details?id=com.google.android.apps.youtube.music",
       setelUrl: "https://play.google.com/store/apps/details?id=com.setel.mobile",
       defaultLat: 2.946,
       defaultLon: 101.784,
       weatherLat: 3.112,
       weatherLon: 101.816,
-      storageKey: "car_dashboard_smarttube_v2"
+      storageKey: "car_dashboard_morphe_v3",
+      oldStorageKey: "car_dashboard_smarttube_v2"
     };
 
     const DEFAULTS = {
       location: "Hulu Langat",
       homeAddress: "",
       uiScaleMode: "auto",
-      smartTubePkg: "org.smarttube.stable",
-      ytMusicPkg: "com.google.android.apps.youtube.music",
+      morphePkg: "app.morphe.android.youtube",
+      ytMusicPkg: "anddea.youtube.music",
       setelPkg: "com.setel.mobile",
       radioUrl: "",
       lastQuery: "",
@@ -1049,20 +1060,32 @@
     const PRAYER_ORDER = ["Subuh", "Syuruk", "Zohor", "Asar", "Maghrib", "Isyak"];
     const RING_CIRCUMFERENCE = 2 * Math.PI * 41;
 
+    function normalizeState(p, forceNewPackages = false) {
+      return {
+        ...DEFAULTS,
+        ...p,
+        morphePkg: forceNewPackages ? DEFAULTS.morphePkg : (p.morphePkg || DEFAULTS.morphePkg),
+        ytMusicPkg: forceNewPackages ? DEFAULTS.ytMusicPkg : (p.ytMusicPkg || DEFAULTS.ytMusicPkg),
+        setelPkg: p.setelPkg || DEFAULTS.setelPkg,
+        prayers: { ...DEFAULTS.prayers, ...(p.prayers || {}) },
+        weather: { ...DEFAULTS.weather, ...(p.weather || {}) },
+        mosques: Array.isArray(p.mosques) && p.mosques.length ? p.mosques : DEFAULTS.mosques,
+        fuels: Array.isArray(p.fuels) && p.fuels.length ? p.fuels : DEFAULTS.fuels,
+        searchHistory: Array.isArray(p.searchHistory) ? p.searchHistory : DEFAULTS.searchHistory
+      };
+    }
+
     function loadState() {
       try {
         const raw = localStorage.getItem(CONFIG.storageKey);
-        if (!raw) return JSON.parse(JSON.stringify(DEFAULTS));
-        const p = JSON.parse(raw);
-        return {
-          ...DEFAULTS,
-          ...p,
-          prayers: { ...DEFAULTS.prayers, ...(p.prayers || {}) },
-          weather: { ...DEFAULTS.weather, ...(p.weather || {}) },
-          mosques: Array.isArray(p.mosques) && p.mosques.length ? p.mosques : DEFAULTS.mosques,
-          fuels: Array.isArray(p.fuels) && p.fuels.length ? p.fuels : DEFAULTS.fuels,
-          searchHistory: Array.isArray(p.searchHistory) ? p.searchHistory : DEFAULTS.searchHistory
-        };
+        if (raw) return normalizeState(JSON.parse(raw), false);
+        const oldRaw = localStorage.getItem(CONFIG.oldStorageKey);
+        if (oldRaw) {
+          const migrated = normalizeState(JSON.parse(oldRaw), true);
+          localStorage.setItem(CONFIG.storageKey, JSON.stringify(migrated));
+          return migrated;
+        }
+        return JSON.parse(JSON.stringify(DEFAULTS));
       } catch (e) {
         return JSON.parse(JSON.stringify(DEFAULTS));
       }
@@ -1074,7 +1097,7 @@
 
     let state = loadState();
     let activeTab = "home";
-    let searchMode = "smarttube";
+    let searchMode = "morphe";
     let toastTimer = null;
     let demoSpeedTimer = null;
     let isDemoSpeed = false;
@@ -1086,6 +1109,85 @@
     let mapZoom = 15;
     let followCar = true;
     let mapFullscreen = false;
+    let inAppPlayerActive = false;
+
+    function getStageRatios() {
+      const stage = document.getElementById("videoStage");
+      if (!stage) return null;
+      const r = stage.getBoundingClientRect();
+      const vw = document.documentElement.clientWidth || window.innerWidth;
+      const vh = document.documentElement.clientHeight || window.innerHeight;
+      if (r.width < 10 || r.height < 10 || vw <= 0 || vh <= 0) return null;
+      return {
+        l: Math.max(0, r.left / vw),
+        t: Math.max(0, r.top / vh),
+        r: Math.min(1, r.right / vw),
+        b: Math.min(1, r.bottom / vh)
+      };
+    }
+
+    function openInAppVideo(query = "") {
+      const q = String(query || "").trim();
+      if (q) {
+        state.lastQuery = q;
+        state.searchHistory = [q, ...state.searchHistory.filter(x => x.toLowerCase() !== q.toLowerCase())].slice(0, 6);
+        saveState();
+        updateMorpheUI();
+      }
+      if (activeTab !== "video") setActiveTab("video");
+
+      const url = q
+        ? `https://m.youtube.com/results?search_query=${encodeURIComponent(q)}`
+        : "https://m.youtube.com/";
+
+      const closeBtn = document.getElementById("vidClosePlayerBtn");
+      if (window.AndroidBridge && typeof window.AndroidBridge.showInAppPlayer === "function") {
+        requestAnimationFrame(() => {
+          const box = getStageRatios();
+          if (!box) return;
+          inAppPlayerActive = true;
+          if (closeBtn) closeBtn.style.display = "inline-flex";
+          window.AndroidBridge.showInAppPlayer(url, box.l, box.t, box.r, box.b);
+        });
+      } else {
+        showToast("Pemain dalam app hanya aktif dalam APK Android.");
+      }
+    }
+
+    function restoreInAppPlayerIfNeeded() {
+      if (!inAppPlayerActive || activeTab !== "video" || mapFullscreen) return;
+      if (window.AndroidBridge && typeof window.AndroidBridge.showInAppPlayer === "function") {
+        requestAnimationFrame(() => {
+          const box = getStageRatios();
+          if (box) window.AndroidBridge.showInAppPlayer("", box.l, box.t, box.r, box.b);
+        });
+      }
+    }
+
+    function hideInAppPlayer(stopPlayback = false) {
+      if (stopPlayback) {
+        inAppPlayerActive = false;
+        const closeBtn = document.getElementById("vidClosePlayerBtn");
+        if (closeBtn) closeBtn.style.display = "none";
+      }
+      if (window.AndroidBridge && typeof window.AndroidBridge.hideInAppPlayer === "function") {
+        window.AndroidBridge.hideInAppPlayer(stopPlayback);
+      }
+    }
+
+    function syncInAppPlayerBounds() {
+      if (!inAppPlayerActive || activeTab !== "video" || mapFullscreen) return;
+      if (window.AndroidBridge && typeof window.AndroidBridge.updateInAppPlayerBounds === "function") {
+        const box = getStageRatios();
+        if (box) window.AndroidBridge.updateInAppPlayerBounds(box.l, box.t, box.r, box.b);
+      }
+    }
+
+    window.onInAppPlayerClosed = function () {
+      inAppPlayerActive = false;
+      const closeBtn = document.getElementById("vidClosePlayerBtn");
+      if (closeBtn) closeBtn.style.display = "none";
+    };
 
     function applyAutoFit() {
       const vw = window.visualViewport ? window.visualViewport.width : window.innerWidth;
@@ -1099,7 +1201,10 @@
       document.documentElement.style.setProperty("--s", finalScale.toFixed(3));
       const notice = document.getElementById("portraitNotice");
       if (notice) notice.classList.toggle("show", vh > vw * 1.15);
-      if (activeTab === "video" || activeTab === "lyrics") requestAnimationFrame(() => renderMiniMap());
+      if (activeTab === "video" || activeTab === "lyrics") {
+        requestAnimationFrame(() => renderMiniMap());
+      }
+      requestAnimationFrame(syncInAppPlayerBounds);
     }
 
     function tryLockLandscapeOrientation() {
@@ -1136,10 +1241,10 @@
 
     function launchAndroidApp({ pkg, intentUrl, fallbackUrl, label, installLabel, geoUri }) {
       if (geoUri && window.AndroidBridge && typeof window.AndroidBridge.launchGeo === "function") {
-        try { window.AndroidBridge.launchGeo(pkg, geoUri, fallbackUrl); return; } catch (e) {}
+        try { window.AndroidBridge.launchGeo(pkg, geoUri, fallbackUrl || ""); return; } catch (e) {}
       }
       if (!geoUri && window.AndroidBridge && typeof window.AndroidBridge.launchApp === "function") {
-        try { window.AndroidBridge.launchApp(pkg, fallbackUrl); return; } catch (e) {}
+        try { window.AndroidBridge.launchApp(pkg, fallbackUrl || ""); return; } catch (e) {}
       }
       let leftApp = false;
       const onLeave = () => { leftApp = true; cleanup(); };
@@ -1155,28 +1260,59 @@
       setTimeout(() => {
         cleanup();
         if (!leftApp && document.visibilityState === "visible") {
-          showToast(`${label} tidak dapat dibuka. Pastikan ia telah dipasang.`, fallbackUrl, installLabel || "Pasang");
+          showToast(`${label} (${pkg}) tidak dapat dibuka. Pastikan ia telah dipasang.`, fallbackUrl || "", installLabel || "Pasang");
         }
       }, 1450);
     }
 
-    function openSmartTube(query = "") {
-      const pkg = (state.smartTubePkg || DEFAULTS.smartTubePkg).trim();
-      const q = query.trim();
-      if (q) {
-        state.lastQuery = q;
-        state.searchHistory = [q, ...state.searchHistory.filter(x => x.toLowerCase() !== q.toLowerCase())].slice(0, 6);
-        saveState();
-        updateSmartTubeUI();
-      }
+    function recordSearchQuery(query) {
+      const q = String(query || "").trim();
+      if (!q) return "";
+      state.lastQuery = q;
+      state.searchHistory = [q, ...state.searchHistory.filter(x => x.toLowerCase() !== q.toLowerCase())].slice(0, 6);
+      saveState();
+      updateMorpheUI();
+      return q;
+    }
+
+    function openMorphe(query = "") {
+      const pkg = (state.morphePkg || DEFAULTS.morphePkg).trim();
+      const q = recordSearchQuery(query);
+      hideInAppPlayer(false);
       if (q && window.AndroidBridge && typeof window.AndroidBridge.searchSmartTube === "function") {
-        try { window.AndroidBridge.searchSmartTube(pkg, q, CONFIG.smartTubeUrl); return; } catch (e) {}
+        try { window.AndroidBridge.searchSmartTube(pkg, q, CONFIG.morpheUrl); return; } catch (e) {}
       }
-      const fb = encodeURIComponent(CONFIG.smartTubeUrl);
       const intentUrl = q
-        ? `intent://www.youtube.com/results?search_query=${encodeURIComponent(q)}#Intent;scheme=https;package=${encodeURIComponent(pkg)};S.browser_fallback_url=${fb};end`
-        : `intent:#Intent;package=${encodeURIComponent(pkg)};S.browser_fallback_url=${fb};end`;
-      launchAndroidApp({ pkg, intentUrl, fallbackUrl: CONFIG.smartTubeUrl, label: "SmartTube", installLabel: "Muat Turun APK" });
+        ? `intent://www.youtube.com/results?search_query=${encodeURIComponent(q)}#Intent;scheme=https;package=${encodeURIComponent(pkg)};end`
+        : `intent:#Intent;package=${encodeURIComponent(pkg)};end`;
+      launchAndroidApp({ pkg, intentUrl, fallbackUrl: CONFIG.morpheUrl, label: "YouTube Morphe" });
+    }
+
+    function openMorpheFloating(query = "") {
+      const pkg = (state.morphePkg || DEFAULTS.morphePkg).trim();
+      const q = recordSearchQuery(query);
+      if (activeTab !== "video") setActiveTab("video");
+      requestAnimationFrame(() => {
+        const box = getStageRatios() || { l: 0.02, t: 0.14, r: 0.56, b: 0.96 };
+        hideInAppPlayer(true);
+        if (window.AndroidBridge && typeof window.AndroidBridge.launchSmartTubeFloating === "function") {
+          window.AndroidBridge.launchSmartTubeFloating(pkg, q, box.l, box.t, box.r, box.b, CONFIG.morpheUrl);
+          showToast("Membuka YouTube Morphe dalam tetingkap terapung (jika ROM sokong Freeform).");
+        } else {
+          openMorphe(q);
+        }
+      });
+    }
+
+    function openMorpheSplit(query = "") {
+      const pkg = (state.morphePkg || DEFAULTS.morphePkg).trim();
+      const q = recordSearchQuery(query);
+      hideInAppPlayer(true);
+      if (window.AndroidBridge && typeof window.AndroidBridge.launchSmartTubeSplit === "function") {
+        window.AndroidBridge.launchSmartTubeSplit(pkg, q, CONFIG.morpheUrl);
+      } else {
+        openMorphe(q);
+      }
     }
 
     function openNavigasi(destination = "", lat = null, lon = null) {
@@ -1198,14 +1334,25 @@
 
     function openYtMusic() {
       const pkg = (state.ytMusicPkg || DEFAULTS.ytMusicPkg).trim();
-      const fb = encodeURIComponent(CONFIG.ytMusicUrl);
-      launchAndroidApp({ pkg, intentUrl: `intent:#Intent;package=${encodeURIComponent(pkg)};S.browser_fallback_url=${fb};end`, fallbackUrl: CONFIG.ytMusicUrl, label: "YT Music", installLabel: "Play Store" });
+      hideInAppPlayer(false);
+      launchAndroidApp({
+        pkg,
+        intentUrl: `intent:#Intent;package=${encodeURIComponent(pkg)};end`,
+        fallbackUrl: CONFIG.ytMusicUrl,
+        label: "YT Music"
+      });
     }
 
     function openSetel() {
       const pkg = (state.setelPkg || DEFAULTS.setelPkg).trim();
       const fb = encodeURIComponent(CONFIG.setelUrl);
-      launchAndroidApp({ pkg, intentUrl: `intent:#Intent;package=${encodeURIComponent(pkg)};S.browser_fallback_url=${fb};end`, fallbackUrl: CONFIG.setelUrl, label: "Setel", installLabel: "Play Store" });
+      launchAndroidApp({
+        pkg,
+        intentUrl: `intent:#Intent;package=${encodeURIComponent(pkg)};S.browser_fallback_url=${fb};end`,
+        fallbackUrl: CONFIG.setelUrl,
+        label: "Setel",
+        installLabel: "Play Store"
+      });
     }
 
     function sendMediaAction(action) {
@@ -1214,14 +1361,15 @@
       }
       if (action === "mediaPlayPause") {
         document.getElementById("mediaArt").classList.add("active");
-        document.getElementById("mediaSubtitle").textContent = "Opening SmartTube...";
-        openSmartTube("");
+        document.getElementById("mediaSubtitle").textContent = "Opening YouTube Morphe...";
+        openMorphe("");
       } else {
         showToast("Kawalan media memerlukan AndroidBridge pada projek APK.");
       }
     }
 
     function setActiveTab(tab) {
+      if (tab !== "video") hideInAppPlayer(false);
       activeTab = tab;
       mapFullscreen = false;
       const ws = document.getElementById("workspace");
@@ -1239,17 +1387,19 @@
       } else {
         splitCol.classList.remove("show");
       }
+      if (tab === "video") restoreInAppPlayerIfNeeded();
     }
 
-    function updateSmartTubeUI() {
+    function updateMorpheUI() {
       const q = state.lastQuery || "";
       document.getElementById("stLastQuery").textContent = q ? q : "No video yet";
       document.getElementById("stHint").textContent = q ? "Tap Search for another title" : "Tap Search and say a title";
-      document.getElementById("vidHubTitle").textContent = q ? `Terakhir: ${q}` : "SmartTube Menggantikan YouTube";
-      document.getElementById("stPkgDisplay").textContent = state.smartTubePkg || DEFAULTS.smartTubePkg;
+      document.getElementById("vidHubTitle").textContent = q ? `Terakhir: ${q}` : "YouTube Morphe & In-App Video";
+      document.getElementById("morphePkgDisplay").textContent = state.morphePkg || DEFAULTS.morphePkg;
+      document.getElementById("ytmPkgDisplay").textContent = state.ytMusicPkg || DEFAULTS.ytMusicPkg;
       const histRow = document.getElementById("vidHistoryRow");
       histRow.innerHTML = state.searchHistory.map(item => `<button class="chip" data-hist="${escapeHtml(item)}" type="button">${escapeHtml(item)}</button>`).join("");
-      histRow.querySelectorAll("[data-hist]").forEach(btn => btn.addEventListener("click", () => openSmartTube(btn.dataset.hist)));
+      histRow.querySelectorAll("[data-hist]").forEach(btn => btn.addEventListener("click", () => openMorphe(btn.dataset.hist)));
     }
 
     function parseHHMMToSec(hhmm) {
@@ -1580,16 +1730,20 @@
     function openSearchModal(mode, autoVoice = false) {
       searchMode = mode;
       const isNav = mode === "navigasi";
-      document.getElementById("searchModalTitle").textContent = isNav ? "Destinasi Navigasi" : "Carian SmartTube";
+      document.getElementById("searchModalTitle").textContent = isNav ? "Destinasi Navigasi" : "Carian YouTube Morphe";
       document.getElementById("searchInput").placeholder = isNav ? "Contoh: Putrajaya, Hospital Serdang, Rumah..." : "Taip tajuk video, lagu, atau surah...";
-      document.getElementById("submitSearchBtn").textContent = isNav ? "Buka di Navigasi" : "Buka di SmartTube";
+      document.getElementById("submitSearchBtn").textContent = isNav ? "Buka di Navigasi" : "Buka di Morphe";
+      document.getElementById("submitInAppBtn").style.display = isNav ? "none" : "inline-flex";
       document.getElementById("searchInput").value = "";
       document.getElementById("voiceStatus").textContent = "";
       const chips = isNav ? ["Putrajaya", "Bandar Baru Bangi", "KL Sentral", "Hospital Serdang"] : ["Ceramah", "Nasyid", "Berita", "Surah Al-Kahfi"];
       const chipWrap = document.getElementById("searchModalChips");
       chipWrap.innerHTML = chips.map(c => `<button class="chip" data-modalq="${escapeHtml(c)}" type="button">${escapeHtml(c)}</button>`).join("");
       chipWrap.querySelectorAll("[data-modalq]").forEach(btn => {
-        btn.addEventListener("click", () => { closeModal("searchModal"); isNav ? openNavigasi(btn.dataset.modalq) : openSmartTube(btn.dataset.modalq); });
+        btn.addEventListener("click", () => {
+          closeModal("searchModal");
+          isNav ? openNavigasi(btn.dataset.modalq) : openMorphe(btn.dataset.modalq);
+        });
       });
       openModal("searchModal");
       if (autoVoice) startVoiceSearch(true);
@@ -1598,7 +1752,7 @@
     function submitSearchModal() {
       const q = document.getElementById("searchInput").value.trim();
       closeModal("searchModal");
-      searchMode === "navigasi" ? openNavigasi(q) : openSmartTube(q);
+      searchMode === "navigasi" ? openNavigasi(q) : openMorphe(q);
     }
 
     function startVoiceSearch(autoRun = false) {
@@ -1615,21 +1769,33 @@
           const text = e.results[0][0].transcript || "";
           document.getElementById("searchInput").value = text;
           statusEl.textContent = `Dikesan: "${text}"`;
-          if (autoRun && text.trim()) { closeModal("searchModal"); searchMode === "navigasi" ? openNavigasi(text) : openSmartTube(text); }
+          if (autoRun && text.trim()) {
+            closeModal("searchModal");
+            searchMode === "navigasi" ? openNavigasi(text) : openMorphe(text);
+          }
         };
         recognition.onerror = () => { statusEl.textContent = "Gagal mendengar. Taip secara manual."; };
         recognition.start();
       } catch (e) { statusEl.textContent = "Mikrofon tidak dapat diakses."; }
     }
 
-    function openModal(id) { document.getElementById(id).classList.add("open"); }
-    function closeModal(id) { document.getElementById(id).classList.remove("open"); }
+    function openModal(id) {
+      hideInAppPlayer(false);
+      document.getElementById(id).classList.add("open");
+    }
+
+    function closeModal(id) {
+      document.getElementById(id).classList.remove("open");
+      if (!document.querySelector(".modal-backdrop.open")) {
+        restoreInAppPlayerIfNeeded();
+      }
+    }
 
     function populateSettingsForm() {
       document.getElementById("locInput").value = state.location;
       document.getElementById("homeAddrInput").value = state.homeAddress || "";
       document.getElementById("uiScaleSelect").value = state.uiScaleMode || "auto";
-      document.getElementById("stPkgInput").value = state.smartTubePkg;
+      document.getElementById("morphePkgInput").value = state.morphePkg;
       document.getElementById("ytmPkgInput").value = state.ytMusicPkg;
       document.getElementById("setelPkgInput").value = state.setelPkg;
       PRAYER_ORDER.forEach(p => { document.getElementById(`t${p}`).value = state.prayers[p]; });
@@ -1642,38 +1808,45 @@
     }
 
     document.querySelectorAll("[data-close]").forEach(btn => btn.addEventListener("click", () => closeModal(btn.dataset.close)));
-    document.querySelectorAll(".modal-backdrop").forEach(bd => bd.addEventListener("click", e => { if (e.target === bd) bd.classList.remove("open"); }));
-    document.addEventListener("keydown", e => { if (e.key === "Escape") document.querySelectorAll(".modal-backdrop.open").forEach(m => m.classList.remove("open")); });
+    document.querySelectorAll(".modal-backdrop").forEach(bd => bd.addEventListener("click", e => { if (e.target === bd) closeModal(bd.id); }));
+    document.addEventListener("keydown", e => { if (e.key === "Escape") document.querySelectorAll(".modal-backdrop.open").forEach(m => closeModal(m.id)); });
 
     document.getElementById("navHomeBtn").addEventListener("click", () => setActiveTab("home"));
     document.getElementById("navVideoBtn").addEventListener("click", () => setActiveTab("video"));
     document.getElementById("navLyricsBtn").addEventListener("click", () => setActiveTab("lyrics"));
     document.getElementById("navNearbyBtn").addEventListener("click", () => setActiveTab("nearby"));
-    document.getElementById("sideMicBtn").addEventListener("click", () => openSearchModal(activeTab === "nearby" ? "navigasi" : "smarttube", true));
+    document.getElementById("sideMicBtn").addEventListener("click", () => openSearchModal(activeTab === "nearby" ? "navigasi" : "morphe", true));
 
-    document.getElementById("mediaOpenBtn").addEventListener("click", () => openSmartTube(""));
-    document.getElementById("btnSmartTubeBadge").addEventListener("click", () => openSmartTube(""));
-    document.getElementById("stOpenAppBtn").addEventListener("click", () => openSmartTube(""));
-    document.getElementById("stQuickTabBtn").addEventListener("click", () => setActiveTab("video"));
+    document.getElementById("mediaOpenBtn").addEventListener("click", () => openMorphe(""));
+    document.getElementById("btnMorpheBadge").addEventListener("click", () => openMorphe(""));
+    document.getElementById("morpheOpenAppBtn").addEventListener("click", () => openMorphe(""));
+    document.getElementById("morpheQuickTabBtn").addEventListener("click", () => setActiveTab("video"));
     document.getElementById("btnPlay").addEventListener("click", () => sendMediaAction("mediaPlayPause"));
     document.getElementById("btnPrev").addEventListener("click", () => sendMediaAction("mediaPrev"));
     document.getElementById("btnNext").addEventListener("click", () => sendMediaAction("mediaNext"));
-    document.getElementById("btnSearchMain").addEventListener("click", () => openSearchModal("smarttube", true));
+    document.getElementById("btnSearchMain").addEventListener("click", () => openSearchModal("morphe", true));
     document.getElementById("weatherBlock").addEventListener("click", () => refreshWeather(true));
     document.getElementById("speedCard").addEventListener("click", toggleDemoSpeed);
 
     document.getElementById("vidBackBtn").addEventListener("click", () => setActiveTab("home"));
     document.getElementById("vidHomeBtn").addEventListener("click", () => setActiveTab("home"));
-    document.getElementById("vidHubBtn").addEventListener("click", () => { document.getElementById("videoEmbedFrame").classList.remove("open"); document.getElementById("stHubContent").style.display = "flex"; });
-    document.getElementById("vidLaunchStBtn").addEventListener("click", () => openSmartTube(""));
-    document.getElementById("vidExternalArrowBtn").addEventListener("click", () => openSmartTube(""));
-    document.getElementById("vidHubOpenBtn").addEventListener("click", () => openSmartTube(""));
-    document.getElementById("vidWebBtn").addEventListener("click", () => window.open(CONFIG.smartTubeUrl, "_blank", "noopener"));
-    document.getElementById("vidMicBtn").addEventListener("click", () => openSearchModal("smarttube", true));
-    document.getElementById("vidHubSearchBtn").addEventListener("click", () => openSearchModal("smarttube", false));
-    document.getElementById("vidPlayLastBtn").addEventListener("click", () => openSmartTube(state.lastQuery || ""));
+    document.getElementById("vidHubBtn").addEventListener("click", () => {
+      hideInAppPlayer(true);
+      document.getElementById("stHubContent").style.display = "flex";
+    });
+    document.getElementById("vidLaunchMorpheBtn").addEventListener("click", () => openMorphe(""));
+    document.getElementById("vidExternalArrowBtn").addEventListener("click", () => openMorphe(""));
+    document.getElementById("vidDirectMorpheBtn").addEventListener("click", () => openMorphe(state.lastQuery || ""));
+    document.getElementById("vidFloatMorpheBtn").addEventListener("click", () => openMorpheFloating(state.lastQuery || ""));
+    document.getElementById("vidSplitMorpheBtn").addEventListener("click", () => openMorpheSplit(state.lastQuery || ""));
+    document.getElementById("vidInAppPlayBtn").addEventListener("click", () => openInAppVideo(state.lastQuery || ""));
+    document.getElementById("vidWebBtn").addEventListener("click", () => openInAppVideo(""));
+    document.getElementById("vidClosePlayerBtn").addEventListener("click", () => hideInAppPlayer(true));
+    document.getElementById("vidMicBtn").addEventListener("click", () => openSearchModal("morphe", true));
+    document.getElementById("vidHubSearchBtn").addEventListener("click", () => openSearchModal("morphe", false));
+    document.getElementById("vidPlayLastBtn").addEventListener("click", () => openMorphe(state.lastQuery || ""));
     document.getElementById("vidQueueBtn").addEventListener("click", () => { populateSettingsForm(); openModal("settingsModal"); });
-    document.querySelectorAll("[data-stchip]").forEach(btn => btn.addEventListener("click", () => openSmartTube(btn.dataset.stchip)));
+    document.querySelectorAll("[data-ytchip]").forEach(btn => btn.addEventListener("click", () => openMorphe(btn.dataset.ytchip)));
 
     const toggleRadioDrawer = () => {
       const panel = document.getElementById("radioPanel");
@@ -1705,17 +1878,28 @@
     document.getElementById("mapZoomOutBtn").addEventListener("click", () => { mapZoom = Math.max(10, mapZoom - 1); renderMiniMap(); });
     document.getElementById("mapFollowBtn").addEventListener("click", () => { followCar = true; mapLat = gpsLat; mapLon = gpsLon; renderMiniMap(); });
     document.getElementById("mapCompassBtn").addEventListener("click", () => { followCar = true; mapLat = gpsLat; mapLon = gpsLon; renderMiniMap(); showToast("Peta diselaraskan ke utara."); });
-    document.getElementById("mapExpandBtn").addEventListener("click", () => { mapFullscreen = !mapFullscreen; document.getElementById("workspace").classList.toggle("map-fullscreen", mapFullscreen); requestAnimationFrame(() => renderMiniMap()); });
+    document.getElementById("mapExpandBtn").addEventListener("click", () => {
+      mapFullscreen = !mapFullscreen;
+      document.getElementById("workspace").classList.toggle("map-fullscreen", mapFullscreen);
+      if (mapFullscreen) hideInAppPlayer(false);
+      else restoreInAppPlayerIfNeeded();
+      requestAnimationFrame(() => renderMiniMap());
+    });
 
     document.getElementById("voiceTriggerBtn").addEventListener("click", () => startVoiceSearch(false));
     document.getElementById("submitSearchBtn").addEventListener("click", submitSearchModal);
+    document.getElementById("submitInAppBtn").addEventListener("click", () => {
+      const q = document.getElementById("searchInput").value.trim();
+      closeModal("searchModal");
+      openInAppVideo(q);
+    });
     document.getElementById("searchInput").addEventListener("keydown", e => { if (e.key === "Enter") submitSearchModal(); });
 
     const openSettings = () => { populateSettingsForm(); openModal("settingsModal"); };
     document.getElementById("sideCarBtn").addEventListener("click", openSettings);
     document.getElementById("btnMoreApps").addEventListener("click", openSettings);
     document.getElementById("openLocationBtn").addEventListener("click", openSettings);
-    document.getElementById("modalOpenStBtn").addEventListener("click", () => openSmartTube(""));
+    document.getElementById("modalOpenMorpheBtn").addEventListener("click", () => openMorphe(""));
     document.getElementById("modalOpenNavBtn").addEventListener("click", () => openNavigasi(""));
     document.getElementById("modalOpenYtmBtn").addEventListener("click", () => openYtMusic());
     document.getElementById("modalOpenSetelBtn").addEventListener("click", () => openSetel());
@@ -1726,17 +1910,17 @@
       state.location = document.getElementById("locInput").value.trim() || DEFAULTS.location;
       state.homeAddress = document.getElementById("homeAddrInput").value.trim();
       state.uiScaleMode = document.getElementById("uiScaleSelect").value || "auto";
-      state.smartTubePkg = document.getElementById("stPkgInput").value.trim() || DEFAULTS.smartTubePkg;
+      state.morphePkg = document.getElementById("morphePkgInput").value.trim() || DEFAULTS.morphePkg;
       state.ytMusicPkg = document.getElementById("ytmPkgInput").value.trim() || DEFAULTS.ytMusicPkg;
       state.setelPkg = document.getElementById("setelPkgInput").value.trim() || DEFAULTS.setelPkg;
       PRAYER_ORDER.forEach(p => { state.prayers[p] = document.getElementById(`t${p}`).value || DEFAULTS.prayers[p]; });
-      saveState(); applyAutoFit(); updateClockAndPrayers(); updateSmartTubeUI(); closeModal("settingsModal");
+      saveState(); applyAutoFit(); updateClockAndPrayers(); updateMorpheUI(); closeModal("settingsModal");
       showToast("Tetapan disimpan.");
     });
 
     document.getElementById("resetSettingsBtn").addEventListener("click", () => {
       state = JSON.parse(JSON.stringify(DEFAULTS));
-      saveState(); populateSettingsForm(); applyAutoFit(); updateClockAndPrayers(); updateSmartTubeUI(); renderWeather(); renderNearbyLists();
+      saveState(); populateSettingsForm(); applyAutoFit(); updateClockAndPrayers(); updateMorpheUI(); renderWeather(); renderNearbyLists();
       showToast("Tetapan dikembalikan ke asal.");
     });
 
@@ -1747,7 +1931,7 @@
     applyAutoFit();
     tryLockLandscapeOrientation();
     buildGaugeTicks();
-    updateSmartTubeUI();
+    updateMorpheUI();
     renderWeather();
     renderNearbyLists();
     updateClockAndPrayers();
