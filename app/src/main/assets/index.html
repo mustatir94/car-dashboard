@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, minimum-scale=1.0, user-scalable=no, viewport-fit=cover" />
   <meta name="screen-orientation" content="landscape" />
   <meta name="theme-color" content="#07090d" />
-  <title>Car Dashboard — YouTube Morphe &amp; Navigasi</title>
+  <title>Car Dashboard — YouTube Morphe, Radio MY &amp; Navigasi</title>
   <style>
     :root {
       --s: 1;
@@ -305,10 +305,14 @@
     .yt-hub-actions { display: flex; flex-wrap: wrap; justify-content: center; gap: calc(8px * var(--s)); }
     .yt-history-row { display: flex; flex-wrap: wrap; justify-content: center; gap: calc(6px * var(--s)); }
 
-    /* TAB 3: LYRICS */
-    .lyrics-card { height: 100%; background: linear-gradient(180deg, #0b0e14 0%, #090c11 100%); padding: calc(16px * var(--s)); }
+    /* TAB 3: LYRICS & RADIO MALAYSIA */
+    .lyrics-card { height: 100%; background: linear-gradient(180deg, #0b0e14 0%, #090c11 100%); padding: calc(14px * var(--s)) calc(16px * var(--s)); gap: calc(8px * var(--s)); }
     .lyrics-top-bar { display: flex; align-items: center; justify-content: space-between; flex-shrink: 0; }
-    .lyrics-center-body { flex: 1; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: calc(18px * var(--s)); min-height: 0; overflow-y: auto; padding: calc(6px * var(--s)) 0; }
+    .lyrics-center-body { flex: 1; width: 100%; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: calc(18px * var(--s)); min-height: 0; overflow-y: auto; padding: calc(4px * var(--s)) 0; }
+    .lyrics-center-body.radio-open { justify-content: flex-start; gap: calc(8px * var(--s)); padding: calc(2px * var(--s)) 0; overflow: hidden; }
+    .lyrics-center-body.radio-open #lyricsHeading,
+    .lyrics-center-body.radio-open #pickerGrid { display: none; }
+
     .lyrics-heading { font-size: calc(23px * var(--s)); font-weight: 700; color: #aeb7c6; text-align: center; }
     .picker-grid { display: flex; align-items: center; justify-content: center; gap: calc(14px * var(--s)); }
     .picker-tile { width: calc(108px * var(--s)); height: calc(108px * var(--s)); border-radius: calc(22px * var(--s)); background: linear-gradient(180deg, #1b2433 0%, #151c28 100%); border: 1px solid rgba(255, 255, 255, 0.06); color: var(--text); display: flex; flex-direction: column; align-items: center; justify-content: center; gap: calc(9px * var(--s)); cursor: pointer; }
@@ -317,12 +321,37 @@
     .picker-tile.active { border-color: var(--orange); background: linear-gradient(180deg, #28211b 0%, #1a1817 100%); }
     .picker-tile span { font-size: calc(13.5px * var(--s)); font-weight: 700; }
 
-    .radio-panel { display: none; width: 100%; max-width: calc(400px * var(--s)); flex-direction: column; gap: calc(8px * var(--s)); }
+    .radio-panel { display: none; width: 100%; flex: 1; min-height: 0; flex-direction: column; gap: calc(7px * var(--s)); }
     .radio-panel.open { display: flex; }
-    .station-row { background: #161d29; border: 1px solid rgba(255, 255, 255, 0.05); border-radius: calc(12px * var(--s)); padding: calc(8px * var(--s)) calc(12px * var(--s)); display: flex; align-items: center; justify-content: space-between; gap: calc(8px * var(--s)); cursor: pointer; }
+    .radio-top-row { display: flex; align-items: center; justify-content: space-between; gap: calc(6px * var(--s)); flex-shrink: 0; }
+    .radio-search-row { display: flex; align-items: center; gap: calc(6px * var(--s)); flex-shrink: 0; }
+    .radio-search-row input { height: calc(34px * var(--s)); font-size: calc(12px * var(--s)); }
+    .radio-filter-row { display: flex; align-items: center; gap: calc(6px * var(--s)); flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; flex-shrink: 0; }
+    .radio-filter-row::-webkit-scrollbar { display: none; }
+    .r-chip { height: calc(28px * var(--s)); padding: 0 calc(10px * var(--s)); border-radius: 999px; border: 1px solid rgba(255, 255, 255, 0.07); background: #1a212e; color: #d6dde9; font-size: calc(11px * var(--s)); font-weight: 700; cursor: pointer; white-space: nowrap; flex-shrink: 0; }
+    .r-chip.active { background: var(--orange-dim); border-color: var(--orange); color: var(--orange); }
+    .radio-url-box { display: none; gap: calc(6px * var(--s)); flex-shrink: 0; }
+    .radio-url-box.open { display: flex; }
+    .radio-url-box input { height: calc(34px * var(--s)); font-size: calc(11.5px * var(--s)); }
+    .radio-now-bar { background: #161d29; border: 1px solid rgba(255, 140, 58, 0.28); border-radius: calc(11px * var(--s)); padding: calc(7px * var(--s)) calc(10px * var(--s)); display: flex; align-items: center; justify-content: space-between; gap: calc(8px * var(--s)); flex-shrink: 0; }
+    .radio-list { flex: 1; min-height: 0; overflow-y: auto; display: flex; flex-direction: column; gap: calc(6px * var(--s)); scrollbar-width: none; padding-right: 2px; }
+    .radio-list::-webkit-scrollbar { display: none; }
+
+    .station-row { width: 100%; background: #161d29; border: 1px solid rgba(255, 255, 255, 0.05); border-radius: calc(12px * var(--s)); padding: calc(8px * var(--s)) calc(10px * var(--s)); display: flex; align-items: center; justify-content: space-between; gap: calc(8px * var(--s)); cursor: pointer; color: var(--text); text-align: left; flex-shrink: 0; }
+    .station-row:active { transform: scale(0.99); }
     .station-row.active { border-color: var(--orange); background: var(--brown-card); }
-    .lyrics-bottom-bar { display: flex; align-items: center; justify-content: center; padding-top: calc(4px * var(--s)); flex-shrink: 0; }
-    .btn-play-large { width: calc(58px * var(--s)); height: calc(58px * var(--s)); border-radius: 50%; border: none; background: var(--orange); color: #0e1116; display: flex; align-items: center; justify-content: center; cursor: pointer; box-shadow: 0 6px 20px rgba(255, 140, 58, 0.35); }
+    .station-meta-wrap { min-width: 0; flex: 1; }
+    .station-name { font-size: calc(12.5px * var(--s)); font-weight: 700; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .station-sub { font-size: calc(10.5px * var(--s)); color: var(--muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; margin-top: 1px; }
+    .station-actions { display: flex; align-items: center; gap: calc(5px * var(--s)); flex-shrink: 0; }
+    .station-codec { font-size: calc(9.5px * var(--s)); font-weight: 700; padding: 2px 6px; border-radius: 6px; background: #232c3d; color: #c7d1df; }
+    .station-codec.hls { color: #fbbf24; }
+    .station-fav-btn { width: calc(28px * var(--s)); height: calc(28px * var(--s)); border-radius: 8px; border: none; background: #232c3d; color: #8f9bb0; font-size: calc(13px * var(--s)); cursor: pointer; display: inline-flex; align-items: center; justify-content: center; }
+    .station-fav-btn.fav { color: #ffaa40; background: rgba(255, 140, 58, 0.16); }
+    .radio-empty { font-size: calc(11.5px * var(--s)); color: var(--muted); text-align: center; padding: calc(16px * var(--s)) calc(8px * var(--s)); }
+
+    .lyrics-bottom-bar { display: flex; align-items: center; justify-content: center; padding-top: calc(2px * var(--s)); flex-shrink: 0; }
+    .btn-play-large { width: calc(56px * var(--s)); height: calc(56px * var(--s)); border-radius: 50%; border: none; background: var(--orange); color: #0e1116; display: flex; align-items: center; justify-content: center; cursor: pointer; box-shadow: 0 6px 20px rgba(255, 140, 58, 0.35); }
     .btn-play-large svg { width: calc(22px * var(--s)); height: calc(22px * var(--s)); }
     .btn-play-large:active { transform: scale(0.94); }
 
@@ -555,7 +584,7 @@
                   <button class="btn-transport" id="btnPrev" type="button" title="Sebelumnya">
                     <svg viewBox="0 0 24 24" fill="currentColor"><path d="M6 6H8V18H6V6ZM9.5 12L18 18V6L9.5 12Z"/></svg>
                   </button>
-                  <button class="btn-play-main" id="btnPlay" type="button" title="Main / Buka YouTube Morphe">
+                  <button class="btn-play-main" id="btnPlay" type="button" title="Main / Jeda">
                     <svg viewBox="0 0 24 24" fill="currentColor" style="margin-left:2px;"><path d="M8 5.5V18.5L18.5 12L8 5.5Z"/></svg>
                   </button>
                   <button class="btn-transport" id="btnNext" type="button" title="Seterusnya">
@@ -686,14 +715,14 @@
           </article>
         </section>
 
-        <!-- TAB 3: LYRICS -->
+        <!-- TAB 3: LYRICS & RADIO MALAYSIA -->
         <section class="tab-view" id="view-lyrics">
           <article class="card lyrics-card">
             <div class="lyrics-top-bar">
-              <button class="icon-circle-btn" id="lyricsNoteBtn" type="button" title="Radio Tersuai">
+              <button class="icon-circle-btn" id="lyricsNoteBtn" type="button" title="Radio Malaysia">
                 <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 3V13.55C11.41 13.21 10.73 13 10 13C7.79 13 6 14.79 6 17C6 19.21 7.79 21 10 21C12.21 21 14 19.21 14 17V7H18V3H12Z"/></svg>
               </button>
-              <button class="icon-circle-btn orange-ring" id="lyricsQueueBtn" type="button" title="Senarai Radio">
+              <button class="icon-circle-btn orange-ring" id="lyricsQueueBtn" type="button" title="Senarai Radio Malaysia">
                 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7H11M4 12H11M4 17H9"/><rect x="14" y="6" width="6" height="12" rx="1.5" fill="currentColor" stroke="none"/></svg>
               </button>
             </div>
@@ -719,22 +748,42 @@
                   <span>YT Music</span>
                 </button>
               </div>
+
               <div class="radio-panel" id="radioPanel">
-                <div style="display:flex;justify-content:space-between;align-items:center;">
-                  <span style="font-size:calc(11.5px * var(--s));font-weight:700;color:var(--orange);">STRIM RADIO TERSUAI</span>
-                  <button class="btn-small btn-secondary" id="closeRadioPanelBtn" type="button">Tutup</button>
-                </div>
-                <div class="station-row active">
-                  <div style="min-width:0;">
-                    <div style="font-size:calc(13px * var(--s));font-weight:700;" id="radioStationTitle">Radio Tersuai</div>
-                    <div style="font-size:calc(11px * var(--s));color:var(--muted);" id="radioStationStatus">Masukkan URL strim MP3/AAC/M3U8</div>
+                <div class="radio-top-row">
+                  <span style="font-size:calc(11.5px * var(--s));font-weight:800;color:var(--orange);letter-spacing:0.06em;">RADIO MALAYSIA</span>
+                  <div class="btn-group" style="gap:calc(5px * var(--s));">
+                    <button class="btn-small btn-secondary" id="refreshRadioBtn" type="button" style="height:calc(28px * var(--s));padding:0 calc(9px * var(--s));font-size:calc(11px * var(--s));">Muat Semula</button>
+                    <button class="btn-small btn-secondary" id="stopRadioBtn" type="button" style="height:calc(28px * var(--s));padding:0 calc(9px * var(--s));font-size:calc(11px * var(--s));display:none;">Stop</button>
+                    <button class="btn-small btn-secondary" id="closeRadioPanelBtn" type="button" style="height:calc(28px * var(--s));padding:0 calc(9px * var(--s));font-size:calc(11px * var(--s));">Tutup</button>
                   </div>
-                  <span style="font-size:calc(11px * var(--s));color:var(--orange);font-weight:700;" id="radioBadge">SEDIA</span>
                 </div>
-                <div style="display:flex;gap:calc(7px * var(--s));">
+
+                <div class="radio-now-bar">
+                  <div class="station-meta-wrap">
+                    <div class="station-name" id="radioStationTitle">Pilih stesen radio Malaysia</div>
+                    <div class="station-sub" id="radioStationStatus">Ketik Muat Semula untuk senarai terkini</div>
+                  </div>
+                  <span style="font-size:calc(10.5px * var(--s));color:var(--orange);font-weight:800;flex-shrink:0;" id="radioBadge">SEDIA</span>
+                </div>
+
+                <div class="radio-search-row">
+                  <input type="text" id="radioSearchInput" placeholder="Cari stesen (cth: Sinar, Era, Hot, IKIM, Nasional)..." />
+                </div>
+
+                <div class="radio-filter-row">
+                  <button class="r-chip active" data-rfilter="all" type="button">Semua MY</button>
+                  <button class="r-chip" data-rfilter="fav" type="button">Kegemaran</button>
+                  <button class="r-chip" id="toggleRadioUrlBtn" type="button">+ Tambah URL</button>
+                </div>
+
+                <div class="radio-url-box" id="radioUrlBox">
+                  <input type="text" id="radioCustomNameInput" placeholder="Nama stesen" style="max-width:34%;" />
                   <input type="url" id="radioUrlInput" placeholder="https://.../stream.mp3" />
-                  <button class="btn-small btn-primary" id="savePlayRadioBtn" type="button">Main</button>
+                  <button class="btn-small btn-primary" id="savePlayRadioBtn" type="button" style="height:calc(34px * var(--s));">Main</button>
                 </div>
+
+                <div class="radio-list" id="radioList"></div>
               </div>
             </div>
             <div class="lyrics-bottom-bar">
@@ -1039,6 +1088,11 @@
       ytMusicPkg: "anddea.youtube.music",
       setelPkg: "com.setel.mobile",
       radioUrl: "",
+      lastRadioUrl: "",
+      lastRadioName: "",
+      radioStations: [],
+      radioFavorites: [],
+      customRadios: [],
       lastQuery: "",
       searchHistory: ["Ceramah", "Nasyid", "Berita"],
       prayers: { Subuh: "06:02", Syuruk: "07:13", Zohor: "13:15", Asar: "16:38", Maghrib: "19:13", Isyak: "20:27" },
@@ -1059,6 +1113,11 @@
 
     const PRAYER_ORDER = ["Subuh", "Syuruk", "Zohor", "Asar", "Maghrib", "Isyak"];
     const RING_CIRCUMFERENCE = 2 * Math.PI * 41;
+    const RADIO_API_BASES = [
+      "https://de1.api.radio-browser.info",
+      "https://fr1.api.radio-browser.info",
+      "https://nl1.api.radio-browser.info"
+    ];
 
     function normalizeState(p, forceNewPackages = false) {
       return {
@@ -1071,7 +1130,10 @@
         weather: { ...DEFAULTS.weather, ...(p.weather || {}) },
         mosques: Array.isArray(p.mosques) && p.mosques.length ? p.mosques : DEFAULTS.mosques,
         fuels: Array.isArray(p.fuels) && p.fuels.length ? p.fuels : DEFAULTS.fuels,
-        searchHistory: Array.isArray(p.searchHistory) ? p.searchHistory : DEFAULTS.searchHistory
+        searchHistory: Array.isArray(p.searchHistory) ? p.searchHistory : DEFAULTS.searchHistory,
+        radioStations: Array.isArray(p.radioStations) ? p.radioStations : [],
+        radioFavorites: Array.isArray(p.radioFavorites) ? p.radioFavorites : [],
+        customRadios: Array.isArray(p.customRadios) ? p.customRadios : []
       };
     }
 
@@ -1111,6 +1173,15 @@
     let mapFullscreen = false;
     let inAppPlayerActive = false;
 
+    const radioAudio = document.getElementById("radioAudio");
+    let isRadioPlaying = false;
+    let activeAudioSource = "morphe"; // "morphe" | "radio"
+    let radioFilter = "all"; // "all" | "fav"
+    let radioLoading = false;
+    let currentRadioStation = state.lastRadioUrl
+      ? { name: state.lastRadioName || "Radio Malaysia", url: state.lastRadioUrl, codec: "", bitrate: 0, hls: /\.m3u8(\?|$)/i.test(state.lastRadioUrl) }
+      : null;
+
     function getStageRatios() {
       const stage = document.getElementById("videoStage");
       if (!stage) return null;
@@ -1128,12 +1199,7 @@
 
     function openInAppVideo(query = "") {
       const q = String(query || "").trim();
-      if (q) {
-        state.lastQuery = q;
-        state.searchHistory = [q, ...state.searchHistory.filter(x => x.toLowerCase() !== q.toLowerCase())].slice(0, 6);
-        saveState();
-        updateMorpheUI();
-      }
+      if (q) recordSearchQuery(q);
       if (activeTab !== "video") setActiveTab("video");
 
       const url = q
@@ -1356,6 +1422,11 @@
     }
 
     function sendMediaAction(action) {
+      if (activeAudioSource === "radio" && currentRadioStation) {
+        if (action === "mediaPlayPause") { toggleRadioPlay(); return; }
+        if (action === "mediaPrev") { stepRadioStation(-1); return; }
+        if (action === "mediaNext") { stepRadioStation(1); return; }
+      }
       if (window.AndroidBridge && typeof window.AndroidBridge[action] === "function") {
         try { window.AndroidBridge[action](); return; } catch (e) {}
       }
@@ -1368,6 +1439,7 @@
       }
     }
 
+    /* ================= TABS ================= */
     function setActiveTab(tab) {
       if (tab !== "video") hideInAppPlayer(false);
       activeTab = tab;
@@ -1402,6 +1474,334 @@
       histRow.querySelectorAll("[data-hist]").forEach(btn => btn.addEventListener("click", () => openMorphe(btn.dataset.hist)));
     }
 
+    /* ================= RADIO MALAYSIA ================= */
+    function getAllRadioStations() {
+      const seen = new Set();
+      const merged = [];
+      const add = (st, isCustom) => {
+        const url = String(st && st.url || "").trim();
+        if (!url || (!url.startsWith("http://") && !url.startsWith("https://"))) return;
+        const key = url.toLowerCase();
+        if (seen.has(key)) return;
+        seen.add(key);
+        merged.push({
+          name: String(st.name || "Radio Malaysia").trim(),
+          url,
+          codec: String(st.codec || "").toUpperCase(),
+          bitrate: Number(st.bitrate) || 0,
+          hls: Boolean(st.hls) || /\.m3u8(\?|$)/i.test(url),
+          tags: String(st.tags || "").trim(),
+          custom: Boolean(isCustom || st.custom)
+        });
+      };
+      (state.customRadios || []).forEach(s => add(s, true));
+      (state.radioStations || []).forEach(s => add(s, false));
+      return merged;
+    }
+
+    function getVisibleRadioStations() {
+      const q = (document.getElementById("radioSearchInput")?.value || "").trim().toLowerCase();
+      const favSet = new Set(state.radioFavorites || []);
+      return getAllRadioStations().filter(st => {
+        if (radioFilter === "fav" && !favSet.has(st.url)) return false;
+        if (q && !`${st.name} ${st.tags}`.toLowerCase().includes(q)) return false;
+        return true;
+      });
+    }
+
+    function updateRadioPlayUI() {
+      const playSvg = `<path d="M8 5.5V18.5L18.5 12L8 5.5Z"/>`;
+      const pauseSvg = `<rect x="6" y="5" width="4" height="14" rx="1"/><rect x="14" y="5" width="4" height="14" rx="1"/>`;
+      const iconEl = document.getElementById("lyricsPlayIcon");
+      if (iconEl) iconEl.innerHTML = isRadioPlaying ? pauseSvg : playSvg;
+
+      const badge = document.getElementById("radioBadge");
+      if (badge) badge.textContent = isRadioPlaying ? "LIVE" : (currentRadioStation ? "DIJEDA" : "SEDIA");
+
+      const stopBtn = document.getElementById("stopRadioBtn");
+      if (stopBtn) stopBtn.style.display = currentRadioStation ? "inline-flex" : "none";
+
+      const mediaTitle = document.getElementById("mediaTitle");
+      const mediaSub = document.getElementById("mediaSubtitle");
+      const mediaArt = document.getElementById("mediaArt");
+      const homePlayBtn = document.getElementById("btnPlay");
+      if (activeAudioSource === "radio" && currentRadioStation) {
+        mediaTitle.textContent = currentRadioStation.name;
+        mediaSub.textContent = isRadioPlaying ? "Radio Malaysia · sedang bermain" : "Radio dijeda · ketik Play";
+        mediaArt.classList.toggle("active", isRadioPlaying);
+        homePlayBtn.innerHTML = `<svg viewBox="0 0 24 24" fill="currentColor" style="${isRadioPlaying ? "" : "margin-left:2px;"}">${isRadioPlaying ? pauseSvg : playSvg}</svg>`;
+      } else {
+        mediaTitle.textContent = "YouTube Morphe";
+        mediaSub.textContent = "Played last · tap play";
+        mediaArt.classList.remove("active");
+        homePlayBtn.innerHTML = `<svg viewBox="0 0 24 24" fill="currentColor" style="margin-left:2px;">${playSvg}</svg>`;
+      }
+    }
+
+    function renderRadioList() {
+      const listEl = document.getElementById("radioList");
+      if (!listEl) return;
+      const items = getVisibleRadioStations();
+      const favSet = new Set(state.radioFavorites || []);
+      const curUrl = currentRadioStation ? currentRadioStation.url : "";
+
+      if (radioLoading && !items.length) {
+        listEl.innerHTML = `<div class="radio-empty">Memuatkan senarai stesen radio Malaysia...</div>`;
+        return;
+      }
+
+      if (!items.length) {
+        const msg = radioFilter === "fav"
+          ? "Tiada stesen kegemaran lagi. Ketik ikon bintang pada mana-mana stesen."
+          : "Tiada stesen ditemui. Ketik Muat Semula (perlu internet) atau guna + Tambah URL.";
+        listEl.innerHTML = `<div class="radio-empty">${msg}</div>`;
+        return;
+      }
+
+      listEl.innerHTML = items.map((st, idx) => {
+        const active = st.url === curUrl;
+        const isFav = favSet.has(st.url);
+        const codecLabel = st.hls ? "HLS" : (st.codec || "LIVE");
+        const metaParts = [];
+        if (st.custom) metaParts.push("Tersuai");
+        if (st.bitrate > 0) metaParts.push(`${st.bitrate} kbps`);
+        if (st.tags) metaParts.push(st.tags.split(",").slice(0, 2).join(", "));
+        const subText = metaParts.join(" · ") || "Radio Malaysia";
+        return `
+          <div class="station-row ${active ? "active" : ""}" data-ridx="${idx}" role="button" tabindex="0">
+            <div class="station-meta-wrap">
+              <div class="station-name">${escapeHtml(st.name)}</div>
+              <div class="station-sub">${escapeHtml(subText)}</div>
+            </div>
+            <div class="station-actions">
+              <span class="station-codec ${st.hls ? "hls" : ""}">${escapeHtml(codecLabel)}</span>
+              ${st.custom ? `<button class="station-fav-btn" data-delurl="${escapeHtml(st.url)}" type="button" title="Padam">&times;</button>` : ""}
+              <button class="station-fav-btn ${isFav ? "fav" : ""}" data-favurl="${escapeHtml(st.url)}" type="button" title="Kegemaran">${isFav ? "&#9733;" : "&#9734;"}</button>
+            </div>
+          </div>`;
+      }).join("");
+
+      listEl.querySelectorAll(".station-row").forEach(row => {
+        row.addEventListener("click", () => {
+          const st = items[Number(row.dataset.ridx)];
+          if (st) playRadioStation(st);
+        });
+      });
+
+      listEl.querySelectorAll("[data-favurl]").forEach(btn => {
+        btn.addEventListener("click", e => {
+          e.stopPropagation();
+          const url = btn.dataset.favurl;
+          const set = new Set(state.radioFavorites || []);
+          if (set.has(url)) set.delete(url); else set.add(url);
+          state.radioFavorites = Array.from(set);
+          saveState();
+          renderRadioList();
+        });
+      });
+
+      listEl.querySelectorAll("[data-delurl]").forEach(btn => {
+        btn.addEventListener("click", e => {
+          e.stopPropagation();
+          const url = btn.dataset.delurl;
+          state.customRadios = (state.customRadios || []).filter(s => s.url !== url);
+          saveState();
+          renderRadioList();
+        });
+      });
+    }
+
+    async function fetchMalaysiaRadios(manual = false) {
+      if (radioLoading) return;
+      if (!navigator.onLine) {
+        if (manual) showToast("Tiada sambungan internet. Memaparkan senarai tersimpan.");
+        renderRadioList();
+        return;
+      }
+
+      radioLoading = true;
+      renderRadioList();
+      if (manual) showToast("Memuat turun senarai Radio Malaysia...");
+
+      const path = "/json/stations/bycountrycodeexact/MY?order=clickcount&reverse=true&hidebroken=true&limit=80";
+      let stations = null;
+
+      for (const base of RADIO_API_BASES) {
+        let timer = null;
+        try {
+          const controller = typeof AbortController !== "undefined" ? new AbortController() : null;
+          if (controller) timer = setTimeout(() => controller.abort(), 7500);
+          const res = await fetch(`${base}${path}`, controller ? { signal: controller.signal } : undefined);
+          if (timer) clearTimeout(timer);
+          if (!res.ok) continue;
+          const data = await res.json();
+          if (Array.isArray(data) && data.length) {
+            const seenNames = new Set();
+            stations = data
+              .map(item => ({
+                name: String(item.name || "").trim(),
+                url: String(item.url_resolved || item.url || "").trim(),
+                codec: String(item.codec || "").toUpperCase(),
+                bitrate: Number(item.bitrate) || 0,
+                hls: Number(item.hls) === 1 || /\.m3u8(\?|$)/i.test(String(item.url_resolved || "")),
+                tags: String(item.tags || "").trim()
+              }))
+              .filter(s => {
+                if (!s.name || (!s.url.startsWith("http://") && !s.url.startsWith("https://"))) return false;
+                const nk = s.name.toLowerCase();
+                if (seenNames.has(nk)) return false;
+                seenNames.add(nk);
+                return true;
+              })
+              .sort((a, b) => Number(a.hls) - Number(b.hls));
+            break;
+          }
+        } catch (e) {
+          if (timer) clearTimeout(timer);
+        }
+      }
+
+      radioLoading = false;
+      if (stations && stations.length) {
+        state.radioStations = stations;
+        saveState();
+        renderRadioList();
+        if (manual) showToast(`${stations.length} stesen Radio Malaysia dimuatkan.`);
+      } else {
+        renderRadioList();
+        if (manual) showToast("Gagal capai direktori radio sekarang. Cuba sebentar lagi atau guna + Tambah URL.");
+      }
+    }
+
+    function playRadioStation(st) {
+      if (!st || !st.url) return;
+      currentRadioStation = st;
+      activeAudioSource = "radio";
+      state.lastRadioUrl = st.url;
+      state.lastRadioName = st.name;
+      state.radioUrl = st.url;
+      saveState();
+
+      document.getElementById("radioStationTitle").textContent = st.name;
+      document.getElementById("radioStationStatus").textContent = "Menyambung strim...";
+      document.getElementById("radioBadge").textContent = "BUFFER";
+      renderRadioList();
+
+      isRadioPlaying = false;
+      radioAudio.pause();
+      radioAudio.src = st.url;
+      radioAudio.play().then(() => {
+        isRadioPlaying = true;
+        document.getElementById("radioStationStatus").textContent = "Sedang dimainkan";
+        updateRadioPlayUI();
+      }).catch(() => {
+        isRadioPlaying = false;
+        document.getElementById("radioStationStatus").textContent = st.hls
+          ? "Format HLS (.m3u8) tidak disokong WebView ini. Cuba stesen MP3/AAC."
+          : "Strim gagal dimainkan. Cuba stesen lain.";
+        updateRadioPlayUI();
+        showToast("Strim radio gagal dimainkan. Cuba stesen lain.");
+      });
+    }
+
+    function stopRadioCompletely() {
+      isRadioPlaying = false;
+      radioAudio.pause();
+      radioAudio.removeAttribute("src");
+      radioAudio.load();
+      activeAudioSource = "morphe";
+      currentRadioStation = null;
+      state.lastRadioUrl = "";
+      state.lastRadioName = "";
+      saveState();
+      document.getElementById("radioStationTitle").textContent = "Pilih stesen radio Malaysia";
+      document.getElementById("radioStationStatus").textContent = "Dihentikan";
+      updateRadioPlayUI();
+      renderRadioList();
+    }
+
+    function stepRadioStation(delta) {
+      const list = getVisibleRadioStations().length ? getVisibleRadioStations() : getAllRadioStations();
+      if (!list.length) {
+        showToast("Tiada senarai radio. Buka tab Lyrics → Radio.");
+        return;
+      }
+      const curIdx = currentRadioStation ? list.findIndex(s => s.url === currentRadioStation.url) : -1;
+      const nextIdx = curIdx === -1 ? 0 : (curIdx + delta + list.length) % list.length;
+      playRadioStation(list[nextIdx]);
+    }
+
+    function toggleRadioPlay() {
+      if (!currentRadioStation || !currentRadioStation.url) {
+        setRadioPanelOpen(true);
+        if (!getAllRadioStations().length) fetchMalaysiaRadios(false);
+        else showToast("Pilih satu stesen radio Malaysia dari senarai.");
+        return;
+      }
+      if (isRadioPlaying) {
+        isRadioPlaying = false;
+        radioAudio.pause();
+        document.getElementById("radioStationStatus").textContent = "Dijeda";
+        updateRadioPlayUI();
+      } else {
+        playRadioStation(currentRadioStation);
+      }
+    }
+
+    function setRadioPanelOpen(open) {
+      const panel = document.getElementById("radioPanel");
+      const body = document.querySelector(".lyrics-center-body");
+      panel.classList.toggle("open", open);
+      body.classList.toggle("radio-open", open);
+      document.getElementById("pickRadioBtn").classList.toggle("active", open);
+      if (open) {
+        if (currentRadioStation) {
+          document.getElementById("radioStationTitle").textContent = currentRadioStation.name;
+          if (!isRadioPlaying) {
+            document.getElementById("radioStationStatus").textContent = "Sedia · ketik untuk main";
+          }
+        }
+        renderRadioList();
+        if (!(state.radioStations || []).length && navigator.onLine) {
+          fetchMalaysiaRadios(false);
+        }
+      }
+    }
+
+    radioAudio.addEventListener("playing", () => {
+      isRadioPlaying = true;
+      activeAudioSource = "radio";
+      if (currentRadioStation) {
+        document.getElementById("radioStationTitle").textContent = currentRadioStation.name;
+        document.getElementById("radioStationStatus").textContent = "Sedang dimainkan";
+      }
+      updateRadioPlayUI();
+    });
+
+    radioAudio.addEventListener("waiting", () => {
+      if (activeAudioSource === "radio" && currentRadioStation) {
+        document.getElementById("radioStationStatus").textContent = "Menyambung strim...";
+        document.getElementById("radioBadge").textContent = "BUFFER";
+      }
+    });
+
+    radioAudio.addEventListener("pause", () => {
+      if (isRadioPlaying) {
+        isRadioPlaying = false;
+        updateRadioPlayUI();
+      }
+    });
+
+    radioAudio.addEventListener("error", () => {
+      if (!currentRadioStation || !radioAudio.getAttribute("src")) return;
+      isRadioPlaying = false;
+      document.getElementById("radioStationStatus").textContent = currentRadioStation.hls
+        ? "Format HLS (.m3u8) tidak disokong WebView ini."
+        : "Ralat strim / stesen luar talian.";
+      updateRadioPlayUI();
+    });
+
+    /* ================= CLOCK & PRAYERS ================= */
     function parseHHMMToSec(hhmm) {
       const [h, m] = String(hhmm || "00:00").split(":").map(Number);
       return ((isNaN(h) ? 0 : h) * 3600) + ((isNaN(m) ? 0 : m) * 60);
@@ -1482,6 +1882,7 @@
       updateSunArc(nowSec, timesSec[1].sec, timesSec[4].sec);
     }
 
+    /* ================= WEATHER ================= */
     function renderWeather() {
       const w = state.weather || DEFAULTS.weather;
       document.getElementById("weatherTemp").textContent = `${Math.round(w.temp)}°`;
@@ -1507,6 +1908,7 @@
       } catch (e) { if (manual) showToast("Gagal mengemas kini cuaca."); }
     }
 
+    /* ================= SPEEDOMETER & GPS ================= */
     const GAUGE_TICKS = 19;
     function buildGaugeTicks() {
       const cx = 90, cy = 74, rOut = 60, rIn = 51;
@@ -1561,6 +1963,7 @@
       } else { updateSpeedUI(0, "Parked · GPS", ""); }
     }
 
+    /* ================= KOKPIT MINI MAP ================= */
     function latLonToTile(lat, lon, z) {
       const n = Math.pow(2, z);
       const latRad = Math.max(-85, Math.min(85, lat)) * Math.PI / 180;
@@ -1632,6 +2035,7 @@
       card.addEventListener("pointercancel", end);
     })();
 
+    /* ================= NEARBY ================= */
     const NAV_TRIANGLE_SVG = `<svg class="poi-arrow" viewBox="0 0 24 24" fill="currentColor"><path d="M12 3L20 20L12 16.5L4 20L12 3Z"/></svg>`;
 
     function renderNearbyLists() {
@@ -1689,43 +2093,7 @@
       } catch (e) { showToast("Tidak dapat mengemas kini lokasi buat masa ini."); }
     }
 
-    const radioAudio = document.getElementById("radioAudio");
-    let isRadioPlaying = false;
-    function updateRadioPlayUI() {
-      document.getElementById("lyricsPlayIcon").innerHTML = isRadioPlaying
-        ? `<rect x="6" y="5" width="4" height="14" rx="1"/><rect x="14" y="5" width="4" height="14" rx="1"/>`
-        : `<path d="M8 5.5V18.5L18.5 12L8 5.5Z"/>`;
-      document.getElementById("radioBadge").textContent = isRadioPlaying ? "MAIN" : "SEDIA";
-    }
-
-    function toggleRadioPlay() {
-      const url = (state.radioUrl || "").trim();
-      if (!url) {
-        document.getElementById("radioPanel").classList.add("open");
-        document.getElementById("pickRadioBtn").classList.add("active");
-        document.getElementById("lyricsHeading").textContent = "Radio Tersuai";
-        showToast("Masukkan URL strim radio dahulu atau tekan YT Music.");
-        return;
-      }
-      if (isRadioPlaying) {
-        radioAudio.pause(); isRadioPlaying = false;
-        document.getElementById("radioStationStatus").textContent = "Dijeda";
-        updateRadioPlayUI();
-      } else {
-        radioAudio.src = url;
-        radioAudio.play().then(() => {
-          isRadioPlaying = true;
-          document.getElementById("radioStationStatus").textContent = "Sedang dimainkan";
-          updateRadioPlayUI();
-        }).catch(() => {
-          isRadioPlaying = false;
-          document.getElementById("radioStationStatus").textContent = "URL strim gagal dimainkan";
-          updateRadioPlayUI();
-          showToast("Gagal memainkan strim radio. Semak URL.");
-        });
-      }
-    }
-
+    /* ================= SEARCH & VOICE ================= */
     let recognition = null;
     function openSearchModal(mode, autoVoice = false) {
       searchMode = mode;
@@ -1779,6 +2147,7 @@
       } catch (e) { statusEl.textContent = "Mikrofon tidak dapat diakses."; }
     }
 
+    /* ================= MODALS & SETTINGS ================= */
     function openModal(id) {
       hideInAppPlayer(false);
       document.getElementById(id).classList.add("open");
@@ -1807,6 +2176,7 @@
       openNavigasi(addr);
     }
 
+    /* ================= EVENT LISTENERS ================= */
     document.querySelectorAll("[data-close]").forEach(btn => btn.addEventListener("click", () => closeModal(btn.dataset.close)));
     document.querySelectorAll(".modal-backdrop").forEach(bd => bd.addEventListener("click", e => { if (e.target === bd) closeModal(bd.id); }));
     document.addEventListener("keydown", e => { if (e.key === "Escape") document.querySelectorAll(".modal-backdrop.open").forEach(m => closeModal(m.id)); });
@@ -1817,7 +2187,14 @@
     document.getElementById("navNearbyBtn").addEventListener("click", () => setActiveTab("nearby"));
     document.getElementById("sideMicBtn").addEventListener("click", () => openSearchModal(activeTab === "nearby" ? "navigasi" : "morphe", true));
 
-    document.getElementById("mediaOpenBtn").addEventListener("click", () => openMorphe(""));
+    document.getElementById("mediaOpenBtn").addEventListener("click", () => {
+      if (activeAudioSource === "radio" && currentRadioStation) {
+        setActiveTab("lyrics");
+        setRadioPanelOpen(true);
+      } else {
+        openMorphe("");
+      }
+    });
     document.getElementById("btnMorpheBadge").addEventListener("click", () => openMorphe(""));
     document.getElementById("morpheOpenAppBtn").addEventListener("click", () => openMorphe(""));
     document.getElementById("morpheQuickTabBtn").addEventListener("click", () => setActiveTab("video"));
@@ -1849,17 +2226,57 @@
     document.querySelectorAll("[data-ytchip]").forEach(btn => btn.addEventListener("click", () => openMorphe(btn.dataset.ytchip)));
 
     const toggleRadioDrawer = () => {
-      const panel = document.getElementById("radioPanel");
-      const open = panel.classList.toggle("open");
-      document.getElementById("pickRadioBtn").classList.toggle("active", open);
-      document.getElementById("radioUrlInput").value = state.radioUrl || "";
-      document.getElementById("lyricsHeading").textContent = open ? "Radio Tersuai" : "Pick music or radio";
+      const isOpen = document.getElementById("radioPanel").classList.contains("open");
+      setRadioPanelOpen(!isOpen);
     };
-    document.getElementById("pickRadioBtn").addEventListener("click", toggleRadioDrawer);
+
+    document.getElementById("pickRadioBtn").addEventListener("click", () => setRadioPanelOpen(true));
     document.getElementById("lyricsNoteBtn").addEventListener("click", toggleRadioDrawer);
     document.getElementById("lyricsQueueBtn").addEventListener("click", toggleRadioDrawer);
-    document.getElementById("closeRadioPanelBtn").addEventListener("click", () => { document.getElementById("radioPanel").classList.remove("open"); document.getElementById("pickRadioBtn").classList.remove("active"); document.getElementById("lyricsHeading").textContent = "Pick music or radio"; });
-    document.getElementById("savePlayRadioBtn").addEventListener("click", () => { state.radioUrl = document.getElementById("radioUrlInput").value.trim(); saveState(); isRadioPlaying = false; toggleRadioPlay(); });
+    document.getElementById("closeRadioPanelBtn").addEventListener("click", () => setRadioPanelOpen(false));
+    document.getElementById("refreshRadioBtn").addEventListener("click", () => fetchMalaysiaRadios(true));
+    document.getElementById("stopRadioBtn").addEventListener("click", stopRadioCompletely);
+    document.getElementById("radioSearchInput").addEventListener("input", renderRadioList);
+
+    document.querySelectorAll(".r-chip[data-rfilter]").forEach(btn => {
+      btn.addEventListener("click", () => {
+        radioFilter = btn.dataset.rfilter;
+        document.querySelectorAll(".r-chip[data-rfilter]").forEach(b => b.classList.toggle("active", b === btn));
+        renderRadioList();
+      });
+    });
+
+    document.getElementById("toggleRadioUrlBtn").addEventListener("click", () => {
+      const box = document.getElementById("radioUrlBox");
+      const open = box.classList.toggle("open");
+      document.getElementById("toggleRadioUrlBtn").classList.toggle("active", open);
+      if (open) document.getElementById("radioUrlInput").value = state.radioUrl || "";
+    });
+
+    document.getElementById("savePlayRadioBtn").addEventListener("click", () => {
+      const url = document.getElementById("radioUrlInput").value.trim();
+      const name = document.getElementById("radioCustomNameInput").value.trim() || "Radio Tersuai";
+      if (!url.startsWith("http://") && !url.startsWith("https://")) {
+        showToast("Masukkan URL strim yang sah (bermula dengan http:// atau https://).");
+        return;
+      }
+      const station = {
+        name,
+        url,
+        codec: /\.m3u8(\?|$)/i.test(url) ? "HLS" : "LIVE",
+        bitrate: 0,
+        hls: /\.m3u8(\?|$)/i.test(url),
+        tags: "Malaysia",
+        custom: true
+      };
+      state.customRadios = [station, ...(state.customRadios || []).filter(s => s.url !== url)];
+      saveState();
+      document.getElementById("radioCustomNameInput").value = "";
+      document.getElementById("radioUrlBox").classList.remove("open");
+      document.getElementById("toggleRadioUrlBtn").classList.remove("active");
+      playRadioStation(station);
+    });
+
     document.getElementById("pickYtMusicBtn").addEventListener("click", () => openYtMusic());
     document.getElementById("lyricsPlayBtn").addEventListener("click", toggleRadioPlay);
 
@@ -1919,8 +2336,9 @@
     });
 
     document.getElementById("resetSettingsBtn").addEventListener("click", () => {
+      stopRadioCompletely();
       state = JSON.parse(JSON.stringify(DEFAULTS));
-      saveState(); populateSettingsForm(); applyAutoFit(); updateClockAndPrayers(); updateMorpheUI(); renderWeather(); renderNearbyLists();
+      saveState(); populateSettingsForm(); applyAutoFit(); updateClockAndPrayers(); updateMorpheUI(); renderWeather(); renderNearbyLists(); renderRadioList(); updateRadioPlayUI();
       showToast("Tetapan dikembalikan ke asal.");
     });
 
@@ -1928,10 +2346,13 @@
       if (connected) { applyAutoFit(); showToast("Android Auto bersambung (USB / Wireless)."); }
     };
 
+    /* ================= BOOT ================= */
     applyAutoFit();
     tryLockLandscapeOrientation();
     buildGaugeTicks();
     updateMorpheUI();
+    renderRadioList();
+    updateRadioPlayUI();
     renderWeather();
     renderNearbyLists();
     updateClockAndPrayers();
