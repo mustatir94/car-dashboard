@@ -15,12 +15,12 @@
 
     <!-- Package visibility Android 11+ -->
     <queries>
+        <package android:name="app.morphe.android.youtube" />
+        <package android:name="anddea.youtube.music" />
         <package android:name="com.techsamana.navigasi" />
-        <package android:name="org.smarttube.stable" />
-        <package android:name="org.smarttube.beta" />
-        <package android:name="com.teamsmart.videomanager.tv" />
-        <package android:name="com.google.android.apps.youtube.music" />
         <package android:name="com.setel.mobile" />
+        <package android:name="org.smarttube.stable" />
+        <package android:name="com.google.android.apps.youtube.music" />
     </queries>
 
     <application
